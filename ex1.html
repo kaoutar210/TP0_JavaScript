@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>Exercice 1</title>
+</head>
+<body>
+  <script>
+    class Student {
+      constructor(name, age) {
+        this.name = name;   
+        this.age = age;     
+        this.grades = [];   
+      }
+
+      addGrade(grade) {
+        this.grades.push(grade);
+      }
+
+      getAverageGrade() {
+        let total = 0;
+        for (let note of this.grades) {
+          total += note;
+        }
+        return (total / this.grades.length).toFixed(2);
+      }
+    }
+
+    const s1 = new Student("Amine", 20);
+    const s2 = new Student("Sorour", 19);
+    const s3 = new Student("Kaoutar", 20);
+
+    s1.addGrade(12);
+    s1.addGrade(14);
+    s2.addGrade(16);
+    s2.addGrade(13);
+    s3.addGrade(10);
+    s3.addGrade(11);
+
+    const students = [s1, s2, s3];
+
+    document.write("<b>Liste des étudiants :</b><br>");
+    students.forEach(stu => {
+      document.write(`${stu.name} → moyenne : ${stu.getAverageGrade()}<br>`);
+    });
+
+    let totalMoyenne = 0;
+    for (let stu of students) {
+      totalMoyenne += parseFloat(stu.getAverageGrade());
+    }
+    let moyenneGroupe = (totalMoyenne / students.length).toFixed(2);
+    document.write("<br><b>Moyenne générale du groupe :</b> " + moyenneGroupe + "<br><br>");
+
+    let amine = students.find(stu => stu.name === "Amine");
+    document.write("<b>Étudiant trouvé :</b> " + amine.name + "<br><br>");
+
+    let bonsEtudiants = students.filter(stu => stu.getAverageGrade() >= 12);
+    document.write("<b>Étudiants avec moyenne ≥ 12 :</b><br>");
+    bonsEtudiants.forEach(stu => {
+      document.write(`${stu.name} (${stu.getAverageGrade()})<br>`);
+    });
+
+    students.sort((a, b) => b.getAverageGrade() - a.getAverageGrade());
+    document.write("<br><b>Étudiants triés par moyenne décroissante :</b><br>");
+    students.forEach(stu => {
+      document.write(`${stu.name} (${stu.getAverageGrade()})<br>`);
+    });
+  </script>
+</body>
+</html>

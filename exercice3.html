@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>Exercice 3 </title>
+</head>
+<body>
+  
+  <script>
+    class Product {
+      constructor(name, price, category) {
+        this.name = name;
+        this.price = price;
+        this.category = category;
+      }
+    }
+
+    class Store {
+      constructor() {
+        this.inventory = [];
+      }
+
+      addProduct(product) {
+        this.inventory.push(product);
+      }
+
+      filterByCategory(category) {
+        return this.inventory.filter(p => p.category === category);
+      }
+
+      calculateTotalInventoryValue() {
+        let total = 0;
+        for (let p of this.inventory) {
+          total += p.price;
+        }
+        return total;
+      }
+
+      displayInventory() {
+        document.write("<b>Inventaire :</b><br>");
+        this.inventory.forEach(p => {
+          document.write(`${p.name} — ${p.category} — ${p.price} DH<br>`);
+        });
+      }
+
+      searchByName(name) {
+        return this.inventory.filter(p => p.name.toLowerCase().includes(name.toLowerCase()));
+      }
+
+      filterByPrice(min, max) {
+        return this.inventory.filter(p => p.price >= min && p.price <= max);
+      }
+
+      mostExpensiveProduct() {
+        return this.inventory.reduce((max, p) => p.price > max.price ? p : max);
+      }
+
+      averagePrice() {
+        return (this.calculateTotalInventoryValue() / this.inventory.length).toFixed(2);
+      }
+    }
+
+    const store = new Store();
+
+    store.addProduct(new Product("Laptop", 8000, "Électronique"));
+    store.addProduct(new Product("Smartphone", 5000, "Électronique"));
+    store.addProduct(new Product("Chaussures", 400, "Mode"));
+    store.addProduct(new Product("T-shirt", 150, "Mode"));
+
+   document.write("<h3>Inventaire complet :</h3>");
+        store.displayInventory();
+
+        let electronics = store.filterByCategory("Électronique");
+        document.write("<h3>Produits Électronique :</h3>");
+        for (let i = 0; i < electronics.length; i++) {
+            document.write(electronics[i].name + " : " + electronics[i].price + "€<br>");
+        }
+
+        document.write("<h3>Valeur totale de l'inventaire :</h3>");
+        document.write(store.calculateTotalInventoryValue() + "€<br>");
+
+        let search = store.searchByName("la");
+        document.write("<h3>Produits contenant 'la' :</h3>");
+        for (let i = 0; i < search.length; i++) {
+            document.write(search[i].name + "<br>");
+        }
+
+        let priceRange = store.filterByPrice(50, 200);
+        document.write("<h3>Produits entre 50DH et 200DH :</h3>");
+        for (let i = 0; i < priceRange.length; i++) {
+            document.write(priceRange[i].name + " : " + priceRange[i].price + "€<br>");
+        }
+
+        let expensive = store.mostExpensiveProduct();
+        document.write("<h3>Produit le plus cher :</h3>");
+        document.write(expensive.name + " (" + expensive.price + "€)<br>");
+
+        document.write("<h3>Prix moyen :</h3>");
+        document.write(store.averagePrice() + " DH<br>");
+
+  </script>
+</body>
+</html>

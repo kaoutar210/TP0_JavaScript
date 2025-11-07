@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Exercice 2</title>
+</head>
+<body>
+    <script>
+        class Book {
+            constructor(title, author, year) {
+                this.title = title;
+                this.author = author;
+                this.year = year;
+            }
+        }
+
+        class Library {
+            constructor() {
+                this.books = [];
+            }
+
+                addBook(book) {
+                this.books.push(book);
+            }
+            
+            findBooksByAuthor(author) {
+                return this.books.filter(b => b.author === author);
+            }
+
+            displaySummary() {
+                document.write("<b>Liste des livres :</b><br>");
+                this.books.forEach(b => {
+                document.write(`${b.title} — ${b.author}<br>`);
+                });
+            }
+
+            countBooksByAuthor(author) {
+                return this.findBooksByAuthor(author).length;
+            }
+
+            getOldestBook() {
+                let oldest = this.books[0];
+                for (let b of this.books) {
+                if (b.year < oldest.year) {
+                    oldest = b;
+                }
+                }
+                return oldest;
+            }
+
+            removeBook(title) {
+                this.books = this.books.filter(b => b.title !== title);
+            }
+        }
+        
+        let library = new Library();
+        library.addBook(new Book("1984", "George Orwell", 1949));
+        library.addBook(new Book("Animal Farm", "George Orwell", 1945));
+        library.addBook(new Book("Le Petit Prince", "Antoine de Saint-Exupéry", 1943));
+        library.addBook(new Book("Harry Potter", "J.K. Rowling", 1997));
+        library.addBook(new Book("Dune", "Frank Herbert", 1965));
+
+        document.write("<h3>Tous les livres :</h3>");
+        library.displaySummary();
+
+        let orwellBooks = library.findBooksByAuthor("George Orwell");
+        document.write("<h3>Livres de George Orwell :</h3>");
+        orwellBooks.forEach(b => document.write(b.title + "<br>"));
+
+        let count = library.countBooksByAuthor("George Orwell");
+        document.write("<h3>Nombre de livres de George Orwell :</h3>");
+        document.write(count + " livres<br>");
+
+        let oldest = library.getOldestBook();
+        document.write("<h3>Livre le plus ancien :</h3>");
+        document.write(oldest.title + " (" + oldest.year + ")<br>");
+
+        library.removeBook("Dune");
+        document.write("<h3>Après suppression de 'Dune' :</h3>");
+        library.displaySummary();
+    </script>
+</body>
+</html>
